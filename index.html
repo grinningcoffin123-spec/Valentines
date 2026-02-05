@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Valentine's Day Aesthetic 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+      /* GIFT OPTIONS */
+.gift-container {
+  position: absolute;
+  left: 5%;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  z-index: 4;
+}
+
+.gift-box {
+  width: 90px;
+  height: 90px;
+  background: linear-gradient(135deg, #ffcad4, #ff8fab);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  cursor: pointer;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+  transition: transform 0.3s ease;
+}
+.gif-slot {
+  margin: 16px 0;
+}
+
+.gif-slot img {
+  width: 100%;
+  max-width: 300px;
+  max-height: 280px;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+.gift-box:hover {
+  transform: scale(1.12) rotate(-4deg);
+}
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .hidden {
+  display: none;
+}
+
+.fade-out {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+
+
+    /* Transition states */
+    .fade-out { opacity: 0; transform: scale(0.95); }
+    .romantic-in { animation: romanticIn 1.2s ease forwards; }
+    .sad-in { animation: sadIn 1.2s ease forwards; }
+
+    @keyframes romanticIn {
+      0% { opacity: 0; transform: scale(1.05); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes sadIn {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* POLAROID STYLE */
+    .polaroid {
+      position: absolute;
+      width: 240px;
+      background: #fff;
+      padding: 14px 14px 36px;
+      border-radius: 10px;
+      box-shadow: 0 30px 45px rgba(0,0,0,0.25);
+      transform: rotate(-6deg);
+      z-index: 1;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .caption {
+      margin-top: 10px;
+      font-family: 'Comic Sans MS', 'Bradley Hand', cursive;
+      font-size: 15px;
+      color: #6d597a;
+      text-align: center;
+    }
+
+    .tape {
+      position: absolute;
+      width: 90px;
+      height: 26px;
+      background: rgba(255, 228, 196, 0.85);
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-4deg);
+      border-radius: 4px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+      z-index: 2;
+    }
+
+    #questionScreen .polaroid { top: 6%; left: 8%; }
+    #yesScreen .polaroid { bottom: 10%; right: 10%; transform: rotate(5deg); }
+    #noScreen .polaroid { top: 12%; right: 12%; transform: rotate(-4deg); }
+
+    .card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      padding: 32px;
+      border-radius: 28px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+      text-align: center;
+      max-width: 380px;
+      width: 90%;
+      z-index: 3;
+    }
+
+    h1 { color: #6d597a; }
+    p { font-size: 17px; color: #444; }
+
+    .buttons { margin-top: 18px; }
+
+    button {
+      padding: 11px 28px;
+      font-size: 15px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 8px;
+      transition: all 0.25s ease;
+    }
+
+    button:hover { transform: scale(1.08); }
+
+    .yes { background: linear-gradient(135deg, #ff758f, #ff4d6d); color: white; }
+    .no { background: linear-gradient(135deg, #b5838d, #6d6875); color: white; }
+
+    .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+
+    .confetti span {
+      position: absolute;
+      width: 10px;
+      height: 14px;
+      animation: fall 3s linear infinite;
+      opacity: 0.9;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-100px) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Question Screen -->
+  <div class="screen" id="questionScreen">
+    <div class="polaroid">
+      <div class="tape"></div>
+      <img src="photo-question.jpg" alt="memory">
+      <div class="caption">Traditional Cutu✨</div>
+    </div>
+    <div class="card">
+      <h1>Hello you ✨</h1>
+
+<div class="gif-slot">
+  <img src="gif-question.gif" alt="cute gif">
+</div>
+
+<p>Will you be my Valentine?</p>
+
+      <div class="buttons">
+        <button class="yes" onclick="sayYes()">Yes 💗</button>
+        <button class="no" onclick="sayNo()">No 🙈</button>
+      </div>
+    </div>
+  </div>
+
+ <!-- Yes Screen -->
+<div class="screen hidden" id="yesScreen">
+  <div class="gift-container">
+    <div class="gift-box" onclick="openGift1()">🎁</div>
+    <div class="gift-box" onclick="openGift2()">🎀</div>
+  </div>
+
+  <div class="polaroid">
+    <div class="tape"></div>
+    <img src="photo-yes.jpg">
+    <div class="caption">SHE SAID YESSS FOR THE SECOND TIMEEEE 💕</div>
+  </div>
+
+  <div class="confetti" id="confetti"></div>
+
+  <div class="card">
+    <h1>YAY..I LOVE YOU 💞</h1>
+    <div class="gif-slot">
+      <img src="gif-yes.gif">
+    </div>
+    <p>You just made this day unforgettable..click the buttons on the left plsssss✨</p>
+  </div>
+</div>
+
+<!-- Gift Screen 1 -->
+<div class="screen hidden" id="giftScreen1">
+  <div class="card">
+    <h1>Surprise 💝</h1>
+    <div class="gif-slot">
+      <img src="gif-gift1.jpg">
+    </div>
+    <p>Appreciation letter for you ;) </p>
+    <button class="yes" onclick="backToYes()">Back 💕</button>
+  </div>
+</div>
+
+<!-- Gift Screen 2 -->
+<div class="screen hidden" id="giftScreen2">
+  <div class="card">
+    <h1>Date choices 🎀</h1>
+   <div class="gif-slot">
+  <img src="gif-gift2.jpg">
+</div>
+
+    <p>Choose any 3, You can choose only 1 or 3 depending on time. You don't have to choose now itself 💗</p>
+    <button class="yes" onclick="backToYes()">Back 💞</button>
+  </div>
+</div>
+
+  <!-- No Screen -->
+  <div class="screen hidden" id="noScreen">
+ 
+
+    <div class="polaroid">
+      <div class="tape"></div>
+      <img src="photo-no.jpg" alt="cute">
+      <div class="caption">Aisi jordaar hassne vaali pic aur kisike saath nai milegi chup chaap yes kar 💭</div>
+    </div>
+    <div class="card">
+      <h1>Hawwwwwwwww😡</h1>
+
+<div class="gif-slot">
+  <img src="gif-no.gif" alt="thinking gif">
+</div>
+
+<p>kitta</p>
+
+      <button class="yes" onclick="goBack()">Go Back 💌</button>
+    </div>
+  </div>
+
+  <script>
+      function openGift1() {
+  switchScreen('yesScreen', 'giftScreen1');
+}  
+      
+function openGift2() {
+  switchScreen('yesScreen', 'giftScreen2');
+}  
+
+function backToYes() {
+  document.querySelectorAll('.screen').forEach(s => {
+    s.classList.add('hidden');
+    s.classList.remove('romantic-in', 'sad-in');
+  });
+
+  const yes = document.getElementById('yesScreen');
+  yes.classList.remove('hidden');
+  yes.classList.add('romantic-in');
+}
+
+
+function switchScreen(from, to) {
+  const f = document.getElementById(from);
+  const t = document.getElementById(to);
+
+  f.classList.add('fade-out');
+  setTimeout(() => {
+    f.classList.add('hidden');
+    f.classList.remove('fade-out');
+    t.classList.remove('hidden');
+    t.classList.add('romantic-in');
+  }, 700);
+}
+    function sayYes() {
+      const q = document.getElementById('questionScreen');
+      const y = document.getElementById('yesScreen');
+      q.classList.add('fade-out');
+      setTimeout(() => {
+        q.classList.add('hidden');
+        y.classList.remove('hidden');
+        y.classList.add('romantic-in');
+        startConfetti();
+      }, 700);
+    }
+
+    function sayNo() {
+      const q = document.getElementById('questionScreen');
+      const n = document.getElementById('noScreen');
+      q.classList.add('fade-out');
+      setTimeout(() => {
+        q.classList.add('hidden');
+        n.classList.remove('hidden');
+        n.classList.add('sad-in');
+      }, 700);
+    }
+
+    function goBack() {
+      const n = document.getElementById('noScreen');
+      const q = document.getElementById('questionScreen');
+
+      // reset animation classes
+      n.classList.remove('sad-in');
+      q.classList.remove('romantic-in');
+
+      n.classList.add('fade-out');
+      setTimeout(() => {
+        n.classList.add('hidden');
+        n.classList.remove('fade-out');
+        q.classList.remove('hidden');
+        q.classList.add('romantic-in');
+      }, 700);
+     700;
+    }
+
+    function startConfetti() {
+      const confetti = document.getElementById('confetti');
+      confetti.innerHTML = '';
+      for (let i = 0; i < 80; i++) {
+        const piece = document.createElement('span');
+        piece.style.left = Math.random() * 100 + '%';
+        piece.style.animationDelay = Math.random() * 3 + 's';
+        piece.style.background = ['#ff4d6d', '#ffd6e0', '#ffb3c6'][Math.floor(Math.random()*3)];
+        confetti.appendChild(piece);
+      }
+    }
+  </script>
+
+</body>
+</html>
